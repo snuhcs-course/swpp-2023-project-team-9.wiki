@@ -13,3 +13,6 @@ Specific Customer Types
 - Children who want to experience/mimic professional level drawing from scratch
 - Parents who want to make and save special memories with their children 
 - Tech-savvy parents who want to introduce AI to their children safely
+
+## User Interface Requirements 
+![Section 1 (1)](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/a047c65e-288d-431e-886c-fd184113d133)
