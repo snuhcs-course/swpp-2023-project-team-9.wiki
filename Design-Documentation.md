@@ -19,7 +19,7 @@ version 1.0 (2023/10/1): initial version
 
 ## Class Diagrams and Data Models 
 
-![SWPP-LittleStudio (2)](https://github.com/jonghyunchoe/LittleStudio/assets/52521749/5d83cf83-b0fe-4fe3-acd1-6e23f95c4850)
+<img width="1211" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/5b955146-57cb-4c7d-8b82-bdec362a485c">
 
 ## Implementation Details 
 
