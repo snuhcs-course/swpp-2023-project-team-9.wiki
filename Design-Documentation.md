@@ -14,6 +14,9 @@ version 1.0 (2023/10/1): initial version
 
 ## System Architecture
 
+<img width="2483" alt="system-architecture" src="https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/bee10dbc-444f-43d4-a170-8dbcb1ba3656">
+
+
 ## Class Diagrams and Data Models 
 
 ![SWPP-LittleStudio (2)](https://github.com/jonghyunchoe/LittleStudio/assets/52521749/5d83cf83-b0fe-4fe3-acd1-6e23f95c4850)
