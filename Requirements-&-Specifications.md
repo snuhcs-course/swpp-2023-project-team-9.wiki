@@ -23,11 +23,30 @@ General Audience
 
 Specific Customer Types
 - Children who likes to draw and play on digital devices 
-- Children who want to experience/mimic professional level drawing from scratch
 - Parents who want to make and save special memories with their children 
 - Tech-savvy parents who want to introduce AI to their children safely
 
 # Competitive Landscape
+Though there were number of children drawing mobile applications, introduction of AI technology in this field is not widely used yet. Therefore we will compare our product with other apps in the markets which have our desired ability partially.
+
+<html>
+<body>
+<!--StartFragment-->
+
+Service | LittleStudio | SketchAI | 어린이 미술놀이
+-- | -- | -- | --
+Drawing targeting children | O | X | O
+Real-Time collaboration across different devices | O | X | X
+AI-enhanced artwork | O | O | X
+Safety mechanism | O | X | X
+
+<!--EndFragment-->
+</body>
+</html>
+
+어린이 미술놀이: This application induces children to participate only on coloring of a partially completed artwork. In this way children could be more satisfied than doing their own artwork, since the quality of the artwork is provided from the original sketch that is provided. LittleStudio intends to extend that experience to various areas such as selection of thesis, and overall drawing process.
+
+SketchAI: Other AI drawing in the market has some hazardous point that is not appropriate to kids' emotion. LittleStudio intends to prevent those cases and make AI drawing into a meaningful family work.
 
 # Functional Requirements
 ## Use Cases
