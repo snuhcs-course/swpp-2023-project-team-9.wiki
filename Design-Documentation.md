@@ -6,6 +6,9 @@ Table of Contents
    * [System Architecture](#system-architecture)
    * [Class Diagrams and Data Models](#class-diagrams-and-data-models)
    * [Implementation Details](#implementation-details)
+* [Testing Plan](#testing-plan)
+   * [Unit Test & Integration Testing](#unit-test--integration-testing)
+   * [Acceptance Testing](#acceptance-testing)
 
 # Document Revision History
 version 1.0 (2023/10/1): initial version 
@@ -293,3 +296,49 @@ interface User {
     created_at: Date;
 }
 ```
+
+# Testing Plan 
+
+## Unit Test & Integration Testing 
+The following frameworks will be used for unit tests. 
+
+- Android: JUnit
+
+- Django: pytest-django
+
+Integration tests will be conducted through Travis CI.
+
+In client, we will strive for 70% code coverage for both unit and integration tests. In server, we will strive for 75% code coverage for all API endpoints in integration tests. 
+
+## Acceptance Testing 
+Plans are to test following user stories. 
+
+1. As an end user, I want to sign up, so that I can access and make use of the services provided by LittleStudio.
+* **Scenario:** The end users clicks on the “Sign Up” button
+    * **Given:** The end user is in the sign up page
+    * **When:** The end user completes the registration process
+    * **Then:** The end user should login and be redirected to the user main page
+
+2. As an end user, I want to login, so that I can access and make use of the services provided by LittleStudio.
+* **Scenario:** The end user clicks on the “Login” button
+    * **Given:** The end user is in the login page
+    * **When:** The end user inputs the correct credentials 
+    * **Then:** The end user should login and be redirected to the user main page
+
+3. As an end user, I want to jointly produce a unique piece of artwork, so that I can build shared memories and artworks.
+* **Scenario:** The end user is in the main gallery page
+    * **Given:** The end user has successfully logged in
+    * **When:** The end user clicks on the “plus” button via the menu bar to either create a new drawing or join a drawing
+    * **Then:** The end users should be able to simultaneously draw on the canvas
+
+4. As an end user, I want to add a title and voice record, so that I can provide context and narration for my artwork. 
+* **Scenario:** The end user should be able to add context to their artwork 
+    * **Given:** The end user has finished a drawing
+    * **When:** The end user has added a title and voice recorded 
+    * **Then:** The end user should be redirected to the artwork page
+
+5. As an end user, I want to view my artwork in various versions, so that I can appreciate its evolution and creativity.
+* **Scenario:** The end user should be able to see their artwork in three different formats
+    * **Given:** The end user has finished a drawing, added a title, and voice recorded
+    * **When:** The app has finished loading 
+    * **Then:** The end user should be able to see their artwork in three formats: the original collaborative drawing, an AI-generated artwork inspired by the submitted drawing, and an animated GIF with intermediary checkpoints
