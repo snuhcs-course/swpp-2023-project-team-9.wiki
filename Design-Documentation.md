@@ -25,7 +25,7 @@ version 1.0 (2023/10/1): initial version
 
 ### Backend Class Diagram
 
-WIP
+![backend diagram](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/1f010053-00e0-4434-8bb5-892003ccdc3c)
 
 ### Data Models
 <img width="1211" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/5b955146-57cb-4c7d-8b82-bdec362a485c">
