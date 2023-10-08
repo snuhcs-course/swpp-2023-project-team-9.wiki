@@ -19,6 +19,15 @@ version 1.0 (2023/10/1): initial version
 
 ## Class Diagrams and Data Models 
 
+### Frontend Class Diagram
+
+![frontend class diagram](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/8445ad50-e63c-40d8-9d12-acbe18effd2b)
+
+### Backend Class Diagram
+
+WIP
+
+### Data Models
 <img width="1211" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/5b955146-57cb-4c7d-8b82-bdec362a485c">
 
 ## Implementation Details 
