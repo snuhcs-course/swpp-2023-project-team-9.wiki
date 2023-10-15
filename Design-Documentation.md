@@ -32,18 +32,18 @@ version 1.0 (2023/10/1): initial version
 
 
 ### Data Models
-<img width="1211" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/5b955146-57cb-4c7d-8b82-bdec362a485c">
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/d24fbc09-2d80-4157-854b-500adc10e934)
 
 ## Implementation Details 
 
 | Description             | Endpoint         | Method | Details                                     |
 |-------------------------|------------------|--------|---------------------------------------------|
 | List Drawings           | `/drawing`       | GET    | Retrieve multiple drawings.                  |
-| Submit Drawing          | `/drawing`       | POST   | Submit a new drawing.                        |
+| Create Drawing          | `/drawing`       | POST   | Create a new drawing.                        |
 | Get Single Drawing      | `/drawing/{id}`  | GET    | Retrieve a single drawing by its ID.         |
-| View AI-Enhanced Drawing| `/drawing/ai`    | GET    | View drawings with AI enhancements.          |
-| View Real-Time Drawing  | `/drawing/canvas`| GET    | Retrieve the real-time status of a drawing.  |
-| Upload Real-Time Drawing| `/drawing/canvas`| POST   | Upload real-time drawing updates.            |
+| Join Drawing            | `/drawing/{id}/join`  | POST   | Join a drawing created by a different user.  |
+| Submit Single Drawing   | `/drawing/{id}/submit`  | Put    | Submit a drawing after completion.    |
+| Upload Real-Time Drawing| `/drawing/{id}/canvas`| POST   | Upload real-time drawing updates.       |
 | Register User           | `/user`          | POST   | Register a new user.                         |
 | Login User              | `/user/login`    | POST   | Log in as a user.                            |
 | Logout User             | `/user/logout`   | POST   | Log out the current user.                    |
@@ -55,7 +55,7 @@ version 1.0 (2023/10/1): initial version
 
 ```typescript
 interface DrawingListRequest {
-    userId: number;
+    user_id: number;
 }
 ```
 
@@ -76,10 +76,17 @@ interface Drawing {
     ai_image_url: string;
     gif_url: string;
     type: 'raw' | 'processed' | 'animated';
-    user_id: number;
+    host_id: number;
+    participants: FamilyMemberResponse[];
     voice_id: number;
     created_at: Date;
     updated_at: Date;
+}
+
+interface FamilyMemberResponse {
+    username: string;
+    gender: 'Male' | 'Female' | 'Other';
+    type: 'Parent' | 'Child';
 }
 ```
 
@@ -89,12 +96,7 @@ interface Drawing {
 
 ```typescript
 interface DrawingCreateRequest {
-    id: number;  // Primary Key
-    title: string;
-    description: string;
-    image_url: string;
-    user_id: number;
-    voice_id: number;
+    host_id: number;
 }
 ```
 
@@ -103,18 +105,11 @@ interface DrawingCreateRequest {
 Submit a new drawing. 
 
 ```typescript
-interface Drawing {
-    id: number;  // Primary Key
-    title: string;
-    description: string;
-    image_url: string;
-    ai_image_url: string;
-    gif_url: string;
-    type: 'raw' | 'processed' | 'animated';
-    user_id: number;
-    voice_id: number;
+interface DrawingCreateResponse {
+    id: number; 
+    host_id: number; 
+    invitation_code: string; // drawing의 id를 hash해서 생성 
     created_at: Date;
-    updated_at: Date;
 }
 ```
 
@@ -140,23 +135,34 @@ interface Drawing {
 }
 ```
 
-### `GET /drawing/ai`
+### `POST /drawing/{id}/join`
 
-##### Response
-
-View drawings with AI enhancements. 
+##### Request
 
 ```typescript
-interface DrawingAiResponse {
-    ai_image_url: string;
+interface DrawingJoinRequest {
+    user_id: number; 
+    invitation_code: string;
 }
 ```
 
-### `GET /drawing/canvas`
+### `POST /drawing/{id}/submit`
+
+##### Request
+
+```typescript
+interface DrawingSubmitRequest {
+    file: File; 
+    title: string;
+    description: string;
+    host_id: number;
+    voice_id: number;
+}
+```
 
 ##### Response
 
-Retrieve the real-time status of a drawing. Returns a `Drawing` object.
+Submit a drawing after completion.
 
 ```typescript
 interface Drawing {
@@ -165,41 +171,21 @@ interface Drawing {
     description: string;
     image_url: string;
     ai_image_url: string;
-    gif_url: string;
-    type: 'raw' | 'processed' | 'animated';
-    user_id: number;
+    gif_url: string; 
+    type: 'RAW' | 'PROCESSED' | 'ANIMATED';
+    host_id: number;
     voice_id: number;
     created_at: Date;
     updated_at: Date;
 }
 ```
 
-### `POST /drawing/canvas`
+### `POST /drawing/{id}/canvas`
 
 ##### Request
 
 ```typescript
 interface DrawingCanvasRequest {
-    id: number;  // Primary Key
-    title: string;
-    description: string;
-    image_url: string;
-    ai_image_url: string;
-    gif_url: string;
-    type: 'raw' | 'processed' | 'animated';
-    user_id: number;
-    voice_id: number;
-    created_at: Date;
-    updated_at: Date;
-}
-```
-
-##### Response
-
-Upload real-time drawing updates.
-
-```typescript
-interface DrawingCanvasResponse {
     id: number;  // Primary Key
     title: string;
     description: string;
