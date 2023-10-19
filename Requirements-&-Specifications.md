@@ -131,7 +131,7 @@ SketchAI: Other AI drawing in the market has some hazardous point that is not ap
 # Non-functional Requirements
 Availability: The application should have an uptime of 99.9%. 
 
-Security: All image files will be safely encrypted when uploaded to AWS S3 bucket and will not be shared with third parties.
+Real-time Latency: The concurrent drawing strokes from other users will be displayed within 10 seconds to support seamless collaboration.
 
 # User Interface Requirements 
 ![Section 1 (1)](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/a047c65e-288d-431e-886c-fd184113d133)
