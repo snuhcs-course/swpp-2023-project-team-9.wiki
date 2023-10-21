@@ -12,7 +12,10 @@ Table of Contents
 * [User Interface Requirements](#user-interface-requirements)
 
 # Document Revision History
-version 1.0 (2023/10/5): initial version 
+<br>
+version 1.0 (2023/10/5): initial version
+<br>
+version 1.1 (2023/10/21): renewed user interface requirements
 
 # Project Abstract 
 "LittleStudio" is an innovative drawing application designed for children aged 5-8 and their parents. It creates a collaborative platform where families can jointly produce a unique piece of artwork in their mobile systems. The app employs generative AI, which acts as a magical art assistant that draws in a kid-friendly style. The application ensures user safety by moderating AI-generated content and offers supplementary features like animated GIF creation and voice recordings to augment the value of user’s artwork. This is not just about drawing; it is about building shared memories and artworks, all while ensuring the content remains suitable and safe for young eyes. 
