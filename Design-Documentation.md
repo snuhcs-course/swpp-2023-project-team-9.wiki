@@ -11,7 +11,9 @@ Table of Contents
    * [Acceptance Testing](#acceptance-testing)
 
 # Document Revision History
-version 1.0 (2023/10/1): initial version 
+[Design Documentation] 
+version 1.0 (2023/10/1): initial version
+version 1.1 (2023/10/15): updated backend class diagram and implementation details
 
 # System Design 
 
