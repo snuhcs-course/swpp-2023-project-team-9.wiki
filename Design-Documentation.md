@@ -12,7 +12,9 @@ Table of Contents
 
 # Document Revision History
 [Design Documentation] 
-version 1.0 (2023/10/1): initial version
+<br>
+version 1.0 (2023/10/1): initial version 
+<br>
 version 1.1 (2023/10/15): updated backend class diagram and implementation details
 
 # System Design 
