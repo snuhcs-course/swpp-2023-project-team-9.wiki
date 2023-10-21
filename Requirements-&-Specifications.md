@@ -12,7 +12,6 @@ Table of Contents
 * [User Interface Requirements](#user-interface-requirements)
 
 # Document Revision History
-<br>
 version 1.0 (2023/10/5): initial version
 <br>
 version 1.1 (2023/10/21): renewed user interface requirements
