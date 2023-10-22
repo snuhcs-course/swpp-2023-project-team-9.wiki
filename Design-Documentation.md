@@ -26,7 +26,7 @@ version 1.1 (2023/10/15): updated backend class diagram and implementation detai
 
 ### Frontend Class Diagram
 
-![frontend class diagram](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/8445ad50-e63c-40d8-9d12-acbe18effd2b)
+![app_arch (2) drawio](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/02e2b1e0-c656-4cad-ba8b-9091f8b6fab3)
 
 ### Backend Class Diagram
 
