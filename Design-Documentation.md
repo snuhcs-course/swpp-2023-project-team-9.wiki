@@ -32,9 +32,9 @@ version 1.1 (2023/10/15): updated backend class diagram and implementation detai
 
 ![backend](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/81066222/f66078c9-39fd-4ff3-8dd1-2e17be51499a)
 
-
 ### Data Models
-![image](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/d24fbc09-2d80-4157-854b-500adc10e934)
+
+![SWPP-LittleStudio](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/267bde37-d74d-41f3-beda-3e2e41455a3c)
 
 ## Implementation Details 
 
