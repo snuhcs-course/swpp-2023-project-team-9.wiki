@@ -5,6 +5,7 @@ Table of Contents
 * [Project Abstract](#project-abstract)
 * [Customer](#customer)
 * [Competitive Landscape](#competitive-landscape)
+* [User Study](#user-study)
 * [Functional Requirements](#functional-requirements)
    * [Use Cases](#use-cases)
    * [User Stories](#user-stories)
@@ -17,19 +18,21 @@ version 1.0 (2023/10/5): initial version
 version 1.1 (2023/10/21): renewed user interface requirements
 
 # Project Abstract 
-"LittleStudio" is an innovative drawing application designed for children aged 5-8 and their parents. It creates a collaborative platform where families can jointly produce a unique piece of artwork in their mobile systems. The app employs generative AI, which acts as a magical art assistant that draws in a kid-friendly style. The application ensures user safety by moderating AI-generated content and offers supplementary features like animated GIF creation and voice recordings to augment the value of user’s artwork. This is not just about drawing; it is about building shared memories and artworks, all while ensuring the content remains suitable and safe for young eyes. 
+> From consumer to creator, nurture creativity in a collaborative space and build shared experiences. 
+<br>
+"LittleStudio" is an innovative drawing application designed for children aged 5-8 and their parents. The interactive platform allows families to collectively produce unique piece of artwork in their mobile systems. Powered by AI technology, the app generates AI-driven content by bringing the drawing to life. In addition, it enhances the user experience and augments the value of the user’s artwork by offering supplementary features like animated GIF creation and voice recordings. "LittleStudio" is more than just drawing; it’s about creating lasting shared memories and artwork, all while  ensuring the content remains suitable and safe for young eyes. 
 
 # Customer 
 General Audience
 - Families with children aged 5-8 
 
 Specific Customer Types
-- Children who likes to draw and play on digital devices 
-- Parents who want to make and save special memories with their children 
+- Children who enjoy drawing digitally
+- Parents who seek to build shared memories with their children
 - Tech-savvy parents who want to introduce AI to their children safely
 
 # Competitive Landscape
-Though there were number of children drawing mobile applications, introduction of AI technology in this field is not widely used yet. Therefore we will compare our product with other apps in the markets which have our desired ability partially.
+Though there are number of children drawing mobile applications, the introduction of AI technology in this field is not widely used yet.
 
 <html>
 <body>
@@ -38,8 +41,8 @@ Though there were number of children drawing mobile applications, introduction o
 Service | LittleStudio | SketchAI | 어린이 미술놀이
 -- | -- | -- | --
 Drawing targeting children | O | X | O
-Real-Time collaboration across different devices | O | X | X
-AI-enhanced artwork | O | O | X
+Real-time collaboration across different devices | O | X | X
+Animated artwork | O | O | X
 Safety mechanism | O | X | X
 
 <!--EndFragment-->
