@@ -317,17 +317,17 @@ Plans are to test following user stories.
 3. As an end user, I want to jointly produce a unique piece of artwork, so that I can build shared memories and artworks.
 * **Scenario:** The end user is in the main gallery page
     * **Given:** The end user has successfully logged in
-    * **When:** The end user clicks on the “plus” button via the menu bar to either create a new drawing or join a drawing
+    * **When:** The end user clicks on the “plus” button via the menu bar to either create a new drawing or join a drawing. All the (desired) collaborators join the waiting room. 
     * **Then:** The end users should be able to simultaneously draw on the canvas
 
-4. As an end user, I want to add a title and voice record, so that I can provide context and narration for my artwork. 
-* **Scenario:** The end user should be able to add context to their artwork 
+4. As an end user, I want to add a title and description (+voice recording) to a finished drawing, so that I can provide context and narration for my drawing. 
+* **Scenario:** The end user should be able to add context to their drawing 
     * **Given:** The end user has finished a drawing
-    * **When:** The end user has added a title and voice recorded 
-    * **Then:** The end user should be redirected to the artwork page
+    * **When:** The end user has added a title and description of the drawing 
+    * **Then:** The end user should be redirected to the view drawing page and the submitted drawing should be added to the gallery page
 
-5. As an end user, I want to view my artwork in various versions, so that I can appreciate its evolution and creativity.
-* **Scenario:** The end user should be able to see their artwork in three different formats
-    * **Given:** The end user has finished a drawing, added a title, and voice recorded
-    * **When:** The app has finished loading 
-    * **Then:** The end user should be able to see their artwork in three formats: the original collaborative drawing, an AI-generated artwork inspired by the submitted drawing, and an animated GIF with intermediary checkpoints
+5. As an end user, I want to view a specific drawing, so that I can appreciate the creativity provided by the animated drawing and view the details of that specific drawing. 
+* **Scenario:** The end user should be able to see their drawing with the details 
+    * **Given:** The end user has submitted a drawing
+    * **When:** The end user has clicked on a specific drawing
+    * **Then:** The end user should be able to see their drawing in three formats: the original collaborative drawing, an animated version of the drawing, and an animated GIF with intermediary checkpoints along with the title, date created, collaborators, description, and voice recording (if any) 
