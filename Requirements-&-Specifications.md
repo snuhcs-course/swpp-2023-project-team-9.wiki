@@ -53,6 +53,44 @@ Safety mechanism | O | X | X
 
 SketchAI: Other AI drawing in the market has some hazardous point that is not appropriate to kids' emotion. LittleStudio intends to prevent those cases and make AI drawing into a meaningful family work.
 
+# User Study
+*Please note that this interview primarily emphasized the conceptual aspects and their preferences regarding potential AI features, rather than usability. 
+## Rationale 
+Initially, our concept revolved around leveraging AI to augment a drawing. However, in light of feedback received from individuals outside our team, we recognized the necessity of conducting a user interview and gain insight from our target audience.
+<br>
+<br>
+While our primary goal was to enhance by completing the drawing, we encountered a challenge in the interpretation of the terms “enhance” and "complete." Whose perspective defines the completeness of a drawing? Would an AI-generated drawing truly be perceived as an improvement from a child's viewpoint? Delving deeper, how do we precisely define "enhanced"? How would a child engage with and interpret a "completed" drawing? Children often have their own unique narratives and hidden stories within their drawings; is it appropriate to modify these? The subjectivity inherent in AI-generated drawings prompted us to reconsider our approach. 
+<br>
+<br>
+Displaying the original drawing alongside the AI-generated version could, in a worst-case scenario, imply a comparison that defines an ideal direction for the drawing, potentially impeding creativity instead of fostering it. AI was meant to be a tool to spark interest, but there was a concern that altering a child's drawing might dampen their enthusiasm.
+<br>
+<br>
+For these reasons, we decided to conduct a user interview in order to gain valuable insights from the user's perspective. After thorough exploration, we narrowed down our options to the following: <br>
+   1. AI-Enhanced Drawing: The drawing is improved with the help of AI <br>
+   2. 3D Rendering: Transforming the drawing into a 3D representation <br>
+   3. Animated Drawing: Bringing the drawing to life through animation
+
+## Interview
+During the user study with a mother and her two children (ages 6 and 11), we aimed to gather insights on the following key areas: 
+* Children's Drawing Experience: Understand the children's experiences with both traditional paper-based drawing and digital drawing
+* Drawing Preferences: Explore the types of drawings the children typically create and enjoy
+* Drawing Apps Usage: Learn about the family's experiences with drawing apps, if any
+* Saving Children's Art: Investigate how the parent typically saves or keeps her children's artwork, both paper and digital
+* Monitoring Electronic Device Usage: Explore how the parent monitors and tracks their children's electronic device usage
+* Parent-Child Interaction: Identify if there are any apps that the parents and children use together
+* Interest in LittleStudio: Determine the parent's thoughts and willingness to use "LittleStudio” (please note that this interview primarily emphasized the conceptual aspects and their preferences regarding potential AI features, rather than usability) 
+* AI Feature Preferences: Understand the family's thoughts and preferences regarding the AI feature options available in "LittleStudio"
+
+## Key Insights
+* Children's Drawing Experience: Began drawing at the age of 4~5, attends art academy
+* Drawing Preferences: Mostly involves cartoon characters
+* Drawing Apps Usage: Limited experience
+* Saving Children's Art: Can’t keep all of them, so only keeps a few of them (about 1/10 only), feels a sense of guilt when throwing the rest away
+* Monitoring Electronic Device Usage: Doesn’t strictly control time usage but controls game installations through deals
+* Parent-Child Interaction: interaction via messenger apps only. Limited parental involvement in children's creative activities; interested, but it is hard to do so realistically as it is a challenge in balancing work and family life (not easy to find the time to search for such applications)
+* Interest in LittleStudio: Didn’t give much thought, but after taking a look, it sparked interest and both mother and children are willing to try it out
+* AI Feature Preferences: Animated Drawing > 3D Rendering > AI-Enhanced Drawing. **Not much interest in improving the quality of the drawing. What captures short-term interest is the idea of the drawing itself moving. It's fun and visually captivating**
+
 # Functional Requirements
 ## Use Cases
 
