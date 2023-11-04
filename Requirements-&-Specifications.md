@@ -112,32 +112,41 @@ During the user study with a mother and her two children (ages 6 and 11), we aim
 | Main scenario | i. The end user navigates to the Login page <br /> ii. The end user enters their registered email address and password <br /> iii. The end user clicks on the "Login" button <br /> iv. The system verifies the provided credentials, checking for the correct password associated with the ID <br /> v. If verification succeeds, the system logs the user in <br /> vi. The end user is redirected to the main page |
 | Extensions (error scenarios) | i. Invalid login attempt(s): the login credentials (ID and/or password) are incorrect (including non-existent ID) <br />          a. Display error message |
 
-**3. Main Gallery Page (Draw Feature)**
-| Goal | Allow registered end users to create a collaborative artwork and access past artworks |
+**3. Drawing Page**
+| Goal | Allow registered end users to collaboratively draw  |
+| --- | --- |
+| Actor | End user |
+| Pre-conditions | The end user has logged in |
+| Trigger | The end user has clicked on the "plus" button |
+| Main scenario | i. The end user clicks on the “plus” button via the menu bar <br />          a. “Create” option: end user is the host  <br />          b. “Join” option: end user joins another family member’s drawing workspace via the invitation code provided by the owner for a collaborative artwork creation <br /> ii. End users who wish to draw together are in the waiting room and once all end users have joined, the host clicks on the "Start Drawing" button. <br />           iii. The end users simultaneously draw on the canvas using the undo icon, redo icon, finish button, and pencil, eraser, and coloring pencils <br /> iv. If the end user is the host of the drawing, click the “Finish” button followed by "Ok" |
+| Extensions (error scenarios) |  |
+
+**4. Submit Page**
+| Goal | Add a title and description (+voice recording) to a finished drawing to provide context and narration for the drawing |
+| --- | --- |
+| Actor | End user |
+| Pre-conditions | The end user is the host of the drawing |
+| Trigger | The end user clicks the “Finish” and "Ok" button |
+| Main scenario | i. The end user navigates to the submit drawing page <br /> ii. The end user adds a title of the drawing in the “Title” field <br /> iii. The end user adds a description of the drawing in the description field <br /> iv. The end user adds a voice recording (optional) <br /> v. The “Submit” button is clicked, the end user is redirected to the view drawing page <br />  |
+| Extensions (error scenarios) |  |
+| Variations (alternative scenarios) | i. The end user has not added a title <br />          a. Display alert message (required field) <br /> ii. The end user has clicked on a button leading to another screen midway <br />          a. Display alert message to notify of unsaved changes. The message prompts the end user to confirm whether they indeed wish to exit the current screen, ensuring they are aware of potential data loss|
+
+**5. My Gallery Page**
+| Goal | See all of the drawings in a gallery view |
 | --- | --- |
 | Actor | End user |
 | Pre-conditions | The end user has logged in |
 | Trigger | The end user has logged in |
-| Main scenario | i. The end user logs in and the gallery page is displayed <br /> ii. The end user clicks on the “plus” button via the menu bar <br />          a. “Create” option: end user is the owner of the artwork <br />          b. “Join” option: end user joins another family member’s drawing workspace via the invitation code provided by the owner for a collaborative artwork creation <br /> iii. The end users simultaneously draw on the canvas using the undo icon, redo icon, finish button, and pencil, eraser, and coloring pencils <br /> iv. If the end user is the creator of the artwork, they can:<br />          a. Invite other family members by sharing the invitation code<br />          b. (Upon completion of the drawing) Click the “Finish” button |
+| Main scenario | i. The end user logs in and the gallery page is displayed <br /> ii. When a drawing is submitted, the gallery page is updated. <br /> iii. The end user clicks on a specific drawing and is redirected to the view drawing page                      |
 | Extensions (error scenarios) |  |
 
-**4. Voice Recording / Loading Page**
-| Goal | Voice record a finished drawing to provide context and narration for the artwork |
+**6. View Drawing Page**
+| Goal | View a specific drawing |
 | --- | --- |
 | Actor | End user |
-| Pre-conditions | The end user is the owner of the artwork |
-| Trigger | The end user clicks the “Finish” button |
-| Main scenario | i. The end user navigates to the voice recording page <br /> ii. The end user voice records via the record icon <br /> iii. The end user adds a title in the “Title” field <br /> iv. If the “Submit” button is clicked, the end user is redirected to the loading page <br /> v. The loading page displays a message asking the end user to wait for ten seconds while the AI artwork is generating |
-| Extensions (error scenarios) |  |
-| Variations (alternative scenarios) | i. The end user has not added a title <br />          a. Display alert message (required field) <br /> ii. The end user has clicked on a button leading to another screen midway <br />          a. Display alert message to notify of unsaved changes. The message prompts the end user to confirm whether they indeed wish to exit the current screen, ensuring they are aware of potential data loss|
-
-**5. Artwork Page**
-| Goal | View artwork |
-| --- | --- |
-| Actor | End user |
-| Pre-conditions | The end user finished a drawing, added a title, and voice recorded |
-| Trigger | The end user has added a title and voice recorded (the artwork page comes after the loading page) |
-| Main scenario | i. After loading, the end user is redirected to the final artwork screen, which displays the following: <br />          a. the original collaborative drawing <br />          b. an AI-generated artwork inspired by the submitted drawing <br />          c. an animated GIF with intermediary checkpoints <br />          d. the title of the artwork <br />          e. the voice recording (if none exists, display record button) <br />          f. a  list of collaborators who contributed to the artwork |
+| Pre-conditions | The end user submitted the drawing |
+| Trigger | The end user submitted the drawing |
+| Main scenario | i. The view drawing page displays the following: <br />          a. the original collaborative drawing <br />          b. an animated version of the submitted drawing <br />          c. an animated GIF with intermediary checkpoints <br />          d. the title of the drawing <br />          e. the date created <br />          f. collaborators who contributed to the drawing <br />          g. description of the drawing <br />          h. the voice recording (if it any) |
 | Extensions (error scenarios) |  |
 
 ## User Stories
@@ -156,20 +165,20 @@ During the user study with a mother and her two children (ages 6 and 11), we aim
 3. As an end user, I want to jointly produce a unique piece of artwork, so that I can build shared memories and artworks.
 * **Scenario:** The end user is in the main gallery page
     * **Given:** The end user has successfully logged in
-    * **When:** The end user clicks on the “plus” button via the menu bar to either create a new drawing or join a drawing
+    * **When:** The end user clicks on the “plus” button via the menu bar to either create a new drawing or join a drawing. All the (desired) collaborators join the waiting room. 
     * **Then:** The end users should be able to simultaneously draw on the canvas
 
-4. As an end user, I want to add a title and voice record, so that I can provide context and narration for my artwork. 
-* **Scenario:** The end user should be able to add context to their artwork 
+4. As an end user, I want to add a title and description (+voice recording) to a finished drawing, so that I can provide context and narration for my drawing. 
+* **Scenario:** The end user should be able to add context to their drawing 
     * **Given:** The end user has finished a drawing
-    * **When:** The end user has added a title and voice recorded 
-    * **Then:** The end user should be redirected to the artwork page
+    * **When:** The end user has added a title and description of the drawing 
+    * **Then:** The end user should be redirected to the view drawing page and the submitted drawing should be added to the gallery page
 
-5. As an end user, I want to view my artwork in various versions, so that I can appreciate its evolution and creativity.
-* **Scenario:** The end user should be able to see their artwork in three different formats
-    * **Given:** The end user has finished a drawing, added a title, and voice recorded
-    * **When:** The app has finished loading 
-    * **Then:** The end user should be able to see their artwork in three formats: the original collaborative drawing, an AI-generated artwork inspired by the submitted drawing, and an animated GIF with intermediary checkpoints
+5. As an end user, I want to view a specific drawing, so that I can appreciate the creativity provided by the animated drawing and view the details of that specific drawing. 
+* **Scenario:** The end user should be able to see their drawing with the details 
+    * **Given:** The end user has submitted a drawing
+    * **When:** The end user has clicked on a specific drawing
+    * **Then:** The end user should be able to see their drawing in three formats: the original collaborative drawing, an animated version of the drawing, and an animated GIF with intermediary checkpoints along with the title, date created, collaborators, description, and voice recording (if any)  
 
 # Non-functional Requirements
 Availability: The application should have an uptime of 99.9%. 
