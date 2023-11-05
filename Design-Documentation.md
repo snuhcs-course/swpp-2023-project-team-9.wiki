@@ -14,6 +14,8 @@ Table of Contents
 version 1.0 (2023/10/1): initial version 
 <br>
 version 1.1 (2023/10/15): updated backend class diagram and implementation details
+<br>
+version 1.2 (2023/11/5): updated acceptance testing 
 
 # System Design 
 
