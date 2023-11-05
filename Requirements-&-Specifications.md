@@ -43,7 +43,6 @@ Service | LittleStudio | SketchAI | 어린이 미술놀이
 Drawing targeting children | O | X | O
 Real-time collaboration across different devices | O | X | X
 Animated artwork | O | O | X
-Safety mechanism | O | X | X
 
 <!--EndFragment-->
 </body>
@@ -54,7 +53,6 @@ Safety mechanism | O | X | X
 SketchAI: Other AI drawing in the market has some hazardous point that is not appropriate to kids' emotion. LittleStudio intends to prevent those cases and make AI drawing into a meaningful family work.
 
 # User Study
-*Please note that this interview primarily emphasized the conceptual aspects and their preferences regarding potential AI features, rather than usability. 
 ## Rationale 
 Initially, our concept revolved around leveraging AI to augment a drawing. However, in light of feedback received from individuals outside our team, we recognized the necessity of conducting a user interview and gain insight from our target audience.
 <br>
@@ -78,7 +76,7 @@ During the user study with a mother and her two children (ages 6 and 11), we aim
 * Saving Children's Art: Investigate how the parent typically saves or keeps her children's artwork, both paper and digital
 * Monitoring Electronic Device Usage: Explore how the parent monitors and tracks their children's electronic device usage
 * Parent-Child Interaction: Identify if there are any apps that the parents and children use together
-* Interest in LittleStudio: Determine the parent's thoughts and willingness to use "LittleStudio” (please note that this interview primarily emphasized the conceptual aspects and their preferences regarding potential AI features, rather than usability) 
+* Interest in LittleStudio: Determine the parent's thoughts on the concept of "LittleStudio” (drawing together)
 * AI Feature Preferences: Understand the family's thoughts and preferences regarding the AI feature options available in "LittleStudio"
 
 ## Key Insights
