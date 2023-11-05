@@ -16,6 +16,8 @@ Table of Contents
 version 1.0 (2023/10/5): initial version
 <br>
 version 1.1 (2023/10/21): renewed user interface requirements
+<br>
+version 1.2 (2023/11/5): across-the-board updates
 
 # Project Abstract 
 > From consumer to creator, nurture creativity in a collaborative space and build shared experiences. 
@@ -184,4 +186,4 @@ Availability: The application should have an uptime of 99.9%.
 Real-time Latency: The concurrent drawing strokes from other users will be displayed within 10 seconds to support seamless collaboration.
 
 # User Interface Requirements 
-![Section 2 (3)](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/578c533f-6cb7-4f6b-b3e3-b8d18db20703)
+![User Interface Requirements](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/61709732/9680fd3e-7dd1-4235-b057-c3e68933f91c)
