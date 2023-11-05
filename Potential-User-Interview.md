@@ -63,11 +63,6 @@ Q: Would it be positive if AI could support children's drawing and overall activ
 Q: to parents: Would you be willing to draw with your child in real time?
 > Though it could be attractive to the parents, but for the child, it's not something you can force them to do if they're not interested. Childrens are not controllable. 
 
-Q: Are there any feedbacks to our application?
-> We might need some zoom-in, zoom-out function <br>
-> It would be much better if there is Savepoint function, that we could review the progress from scratch to finished work gradually like a GIF file. <br>
-> It would be much better if we could distinguish who drew what. (Later on we cannot remember who drew what.)
-
 Q: Which among these three AI/ML features: 3D drawing/Stable Diffusion/animated drawing is attractive to the kids?
 > Animated Drawing > 3D drawing > Stable diffusion. <br> Even if the patterns are limited, kids are more excited to see their drawings in motion. <br> Kids are not very interested in improving the quality of their drawing via stable diffusion. <br> The fact that the drawing itself is moving is immediately interesting to kids.
 
