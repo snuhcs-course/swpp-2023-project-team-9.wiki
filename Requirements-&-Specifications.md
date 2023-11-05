@@ -91,8 +91,8 @@ During the user study with a mother and her two children (ages 6 and 11), we aim
 * Interest in LittleStudio: Didn’t give much thought, but after taking a look, it sparked interest and both mother and children are willing to try it out
 * AI Feature Preferences: Animated Drawing > 3D Rendering > AI-Enhanced Drawing. **Not much interest in improving the quality of the drawing. What captures short-term interest is the idea of the drawing itself moving. It's fun and visually captivating**
 <br>
-For further details of the interview, please refer to: <br>
-https://github.com/snuhcs-course/swpp-2023-project-team-9/wiki/Potential-User-Interview
+
+For further details of the interview, please refer to the following [interview transcript](https://github.com/snuhcs-course/swpp-2023-project-team-9/wiki/Potential-User-Interview).
 
 # Functional Requirements
 ## Use Cases
