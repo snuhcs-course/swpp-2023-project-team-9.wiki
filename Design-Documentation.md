@@ -6,6 +6,7 @@ Table of Contents
    * [System Architecture](#system-architecture)
    * [Class Diagrams and Data Models](#class-diagrams-and-data-models)
    * [Implementation Details](#implementation-details)
+   * [Making Multiplayer More Reliable](#making-multiplayer-more-reliable) 
 * [Testing Plan](#testing-plan)
    * [Unit Test & Integration Testing](#unit-test--integration-testing)
    * [Acceptance Testing](#acceptance-testing)
@@ -16,6 +17,8 @@ version 1.0 (2023/10/1): initial version
 version 1.1 (2023/10/15): updated backend class diagram and implementation details
 <br>
 version 1.2 (2023/11/5): updated acceptance testing 
+<br>
+version 1.3 (2023/11/16): added multiplayer section 
 
 # System Design 
 
@@ -287,6 +290,39 @@ interface User {
     created_at: Date;
 }
 ```
+
+## Making Multiplayer More Reliable 
+
+The technical challenge we faced when designing this service was to implement multiplayer collaboration of drawings. How can two or more people view the same, synchronized drawing at the same time? How can we minimize the real-time delay while placing light burden on server?
+
+The first thought that came to our mind was API polling. The idea was to store the drawing on the server, and the client would request the drawing from the server at regular intervals. When the client modified the drawing, the client would send a request to the server to upload the modified part, and the server would combine the layers of the drawing from different clients into one and store it in s3 bucket.
+
+However, this method had two critical drawbacks. The first was that it resulted in slow real-time update. The client has no way of knowing if a picture has been modified, so it has to make API requests to the server at regular intervals, which inevitably introduces a delay. The second problem was that these requests put too much load on the server. If we decrease the time interval to reduce the delay, the server will be overwhelmed with requests, which will grow exponentially as the number of participants increases. Also, merging operation of several layers of drawings was very heavy, and we didn't like the fact that the intermediate stages of the drawings kept piling up in the storage. With these clear drawbacks, we thought about how to improve it.
+
+To solve the first problem of slow real-time update, we decided to implement socket. Unlike HTTP communication, socket maintains a connection over a port, which allows for real-time, two-way communication. This makes sockets much more real-time than API polling.
+
+We implemented this using the websocket library pusher. The workflow is as follows. 
+
+1. Create a pusher channel on the server
+2. Client subscribes to channel
+3. Server delivers event to channel
+4. All subscribed clients receive the event
+
+Drawing modifications were passed to the server via the POST API.
+
+To solve the second problem, which was placing too heavy load on server, instead of sending the entire drawing file as we originally thought, we decided to send only the drawing stroke data and not store the drawing on the server at all until the drawing is complete. 
+
+If you think about it, if the client has rendered all the strokes from start to finish, there's no need to store a separate drawing file. If we only send and share data for one stroke each time we draw it, instead of polling the API every few hours, there's no need to process it on the server. Then we don't have to worry about merging existing drawings and layers in the repository, and we don't have to store intermediate drawing files. 
+
+<img width="2785" alt="Untitled (1)" src="https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/6a3cd351-9c22-4ff8-9b52-d8987d54ec50">
+
+The final flow we took with this approach is as follows. 
+
+1. When you draw a stroke, you pass the stroke information to the server via the POST API
+2. The server passes the drawing stroke information as an event to the pusher channel
+3. All clients subscribed to the channel receive the stroke information
+
+By making the transferred data light and reducing server operation, you can draw on device 1 and have that modification immediately visible on device 2.
 
 # Testing Plan 
 
