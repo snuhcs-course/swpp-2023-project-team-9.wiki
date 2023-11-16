@@ -153,35 +153,41 @@ For further details of the interview, please refer to the following [interview t
 | Extensions (error scenarios) |  |
 
 ## User Stories
-1. As an end user, I want to sign up, so that I can access and make use of the services provided by LittleStudio.
-* **Scenario:** The end users clicks on the “Sign Up” button
-    * **Given:** The end user is in the sign up page
-    * **When:** The end user completes the registration process
-    * **Then:** The end user should login and be redirected to the user main page
+1. As an end user, I want to 1) sign up 2) login, so that I can access and make use of the services provided by LittleStudio.
+* **Scenario:** The end users clicks on the 1) “Sign Up” 2) “Login” button
+    * **Given:** The end user is in the 1) sign up 2) login page
+    * **When:** The end user 1) completes the registration process 2) inputs the correct credentials
+    * **Then:** The end user should login and be redirected to the gallery page
 
-2. As an end user, I want to login, so that I can access and make use of the services provided by LittleStudio.
-* **Scenario:** The end user clicks on the “Login” button
-    * **Given:** The end user is in the login page
-    * **When:** The end user inputs the correct credentials 
-    * **Then:** The end user should login and be redirected to the user main page
+2a. As an end user, I want to create a drawing and draw in real time, so that I can build shared memories and artworks.
+* **Scenario:** The end user is in the “My Gallery” page
+    * **Given:** The end user successfully logs in
+    * **When:** 1) The end user clicks on the “plus” button via the menu bar, then clicks on the “Create a drawing” button 2) All of the (desired) collaborators join the waiting room and the end user clicks on the “Start Drawing” button 
+    * **Then:** The end user should be 1) redirected to the waiting room page where they can see a list of collaborators 2) able to draw simultaneously in real time with the collaborators
 
-3. As an end user, I want to jointly produce a unique piece of artwork, so that I can build shared memories and artworks.
-* **Scenario:** The end user is in the main gallery page
-    * **Given:** The end user has successfully logged in
-    * **When:** The end user clicks on the “plus” button via the menu bar to either create a new drawing or join a drawing. All the (desired) collaborators join the waiting room. 
-    * **Then:** The end users should be able to simultaneously draw on the canvas
+2b. As an end user, I want to join a drawing and draw in real time, so that I can build shared memories and artworks.
+* **Scenario:** The end user is in the “My Gallery” page
+    * **Given:** The end user successfully logs in
+    * **When:** 1) The end user clicks on the “plus” button via the menu bar, clicks on the “Join a drawing” button, and inputs the invitation code. 2) All of the (desired) collaborators join the waiting room and the host (end user who has created the drawing (refer to scenario 3a)) clicks on the “Start Drawing” button
+    * **Then:** The end user should be 1) redirected to the waiting room page where they can see a list of collaborators 2) able to draw simultaneously in real time with the collaborators
 
-4. As an end user, I want to add a title and description (+voice recording) to a finished drawing, so that I can provide context and narration for my drawing. 
-* **Scenario:** The end user should be able to add context to their drawing 
-    * **Given:** The end user has finished a drawing
-    * **When:** The end user has added a title and description of the drawing 
-    * **Then:** The end user should be redirected to the view drawing page and the submitted drawing should be added to the gallery page
+3. As an end user, I want to add a title and description to a finished drawing, so that I can provide context and narration for my drawing.
+* **Scenario:** The end user should be able to add context to their drawing
+    * **Given:** The end user finishes drawing
+    * **When:** The end user 1) clicks on the “Finish” button 2) adds a title and description of the drawing and clicks on the “Submit” button 
+    * **Then:** The end user should be 1) redirected to the submit drawing page 2) redirected to the view drawing page (refer to the “Then” section in scenario 5) and the submitted drawing should be added to the gallery page
 
-5. As an end user, I want to view a specific drawing, so that I can appreciate the creativity provided by the animated drawing and view the details of that specific drawing. 
-* **Scenario:** The end user should be able to see their drawing with the details 
-    * **Given:** The end user has submitted a drawing
-    * **When:** The end user has clicked on a specific drawing
-    * **Then:** The end user should be able to see their drawing in three formats: the original collaborative drawing, an animated version of the drawing, and an animated GIF with intermediary checkpoints along with the title, date created, collaborators, description, and voice recording (if any)  
+4. As an end user, I want to view a specific drawing, so that I can appreciate the creativity provided by the animated drawing and view the details of that specific drawing.
+* **Scenario:** The end user should be able to see their drawing with the details
+    * **Given:** The end user is in the “My Gallery” page
+    * **When:** The end user clicks on a specific drawing
+    * **Then:** The end user should be able to see the original collaborative drawing, animated versions of the drawing, and the information about the drawing, including the title, date created, participants, and description
+
+5. As an end user, I want to see a list of my family members and logout. 
+* **Scenario:** The end user has successfully logged in
+    * **Given:** The end user clicks on the “My Page” button on the navigation bar
+    * **When:** 1) The end user is in the “My Page” page 2) clicks on the “Logout” button 
+    * **Then:** The end user should be 1) able to see a list of their family members 2) redirected to the login page
 
 # Non-functional Requirements
 Availability: The application should have an uptime of 99.9%. 
