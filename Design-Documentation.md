@@ -24,8 +24,15 @@ version 1.3 (2023/11/16): added multiplayer section
 
 ## System Architecture
 
-<img width="2483" alt="system-architecture" src="https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/bee10dbc-444f-43d4-a170-8dbcb1ba3656">
+<img width="2867" alt="System Architecture" src="https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/27cbc781-8d14-4f91-85cc-01e6fae0a383">
 
+For frontend, we used Android Java. For backend, we used Django along with Django REST Framework. Django REST Framework was applied to ensure RESTful APIs, which are critical for efficient, standard communication between frontend and backend. 
+
+Our server is deployed on an AWS EC2 instance. For storage of drawing and GIF files, we use AWS s3 bucket. The database management is handled through AWS RDS with MySQL. 
+
+For animated drawings feature, we implemented API wrapper for Facebook Research AnimatedDrawings library. AnimatedDrawings is separately deployed on the Bacchus Kubernetes cluster on a A100 GPU. 
+
+A key feature of our system is multiplayer drawing functionality. We reduced synchronization latency and server load by the use of socket channel. By using sockets, we enable real-time, responsive interactions among multiple users. Further implementation details are introduced in  a later section, "Making Multiplayer More Reliable".
 
 ## Class Diagrams and Data Models 
 
