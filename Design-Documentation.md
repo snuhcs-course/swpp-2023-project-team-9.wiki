@@ -41,7 +41,7 @@ version 1.3 (2023/11/16): added multiplayer section
 
 ![SWPP-LittleStudio (5)](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/419a5ca4-a5ab-435e-a291-e11d65918e3a)
 
-This is the data models of our project. The main tables consist of Drawing, User, and Family. Drawing table has image and gif urls fields which store s3 bucket addresses of final image and gif files. User table contains information needed for authentication and family role. Family table exists to group users in units of family. DrawingUser and FamilyUser 
+The above diagram shows the data models of our project. The main tables consist of Drawing, User, and Family. Drawing table has image and gif urls fields which store s3 bucket addresses of final image and gif files. Drawing table's type field indicates the current stage of the drawing. User table contains information needed for authentication and family role. Family table exists to group users in units of family. DrawingUser and FamilyUser tables exist to establish many to many relationship between Drawing and User, and Family and User. DrawingUser table stores participants of drawing, while FamilyUser table stores members of family.
 
 ## Implementation Details 
 
