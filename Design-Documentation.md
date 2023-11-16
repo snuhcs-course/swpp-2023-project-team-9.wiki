@@ -39,7 +39,9 @@ version 1.3 (2023/11/16): added multiplayer section
 
 ### Data Models
 
-![SWPP-LittleStudio](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/267bde37-d74d-41f3-beda-3e2e41455a3c)
+![SWPP-LittleStudio (5)](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/419a5ca4-a5ab-435e-a291-e11d65918e3a)
+
+This is the data models of our project. The main tables consist of Drawing, User, and Family. Drawing table has image and gif urls fields which store s3 bucket addresses of final image and gif files. User table contains information needed for authentication and family role. Family table exists to group users in units of family. DrawingUser and FamilyUser 
 
 ## Implementation Details 
 
