@@ -28,7 +28,7 @@ version 1.3 (2023/11/16): added multiplayer section
 
 For frontend, we used Android Java. For backend, we used Django along with Django REST Framework. Django REST Framework was applied to ensure RESTful APIs, which are critical for efficient, standard communication between frontend and backend. 
 
-Our server is deployed on an AWS EC2 instance. For storage of drawing and GIF files, we use AWS s3 bucket. The database management is handled through AWS RDS with MySQL. 
+Our server is deployed on an AWS EC2 instance. For storage of drawing and GIF files, we used AWS s3 bucket. The database management is handled through AWS RDS with MySQL. 
 
 For animated drawings feature, we implemented API wrapper for Facebook Research AnimatedDrawings library. AnimatedDrawings is separately deployed on the Bacchus Kubernetes cluster on a A100 GPU to enable fast animate process of drawings. The use of NVIDIA's latest flagship GPU provides quick and reliable inference with its compute capabilities. 
 
