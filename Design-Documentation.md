@@ -30,7 +30,7 @@ For frontend, we used Android Java. For backend, we used Django along with Djang
 
 Our server is deployed on an AWS EC2 instance. For storage of drawing and GIF files, we use AWS s3 bucket. The database management is handled through AWS RDS with MySQL. 
 
-For animated drawings feature, we implemented API wrapper for Facebook Research AnimatedDrawings library. AnimatedDrawings is separately deployed on the Bacchus Kubernetes cluster on a A100 GPU. 
+For animated drawings feature, we implemented API wrapper for Facebook Research AnimatedDrawings library. AnimatedDrawings is separately deployed on the Bacchus Kubernetes cluster on a A100 GPU to enable fast animate process of drawings. The use of NVIDIA's latest flagship GPU provides quick and reliable inference with its compute capabilities. 
 
 A key feature of our system is multiplayer drawing functionality. We reduced synchronization latency and server load by the use of socket channel. By using sockets, we enable real-time, responsive interactions among multiple users. Further implementation details are introduced in  a later section, "Making Multiplayer More Reliable".
 
