@@ -6,7 +6,9 @@ Table of Contents
    * [System Architecture](#system-architecture)
    * [Class Diagrams and Data Models](#class-diagrams-and-data-models)
    * [Implementation Details](#implementation-details)
+* [Technical Complexity](#technical-complexity)
    * [Making Multiplayer More Reliable](#making-multiplayer-more-reliable) 
+   * [Deploying Animated Drawings on Kubernetes](#deploying-animated-drawings-on-kubernetes)
 * [Testing Plan](#testing-plan)
    * [Unit Test & Integration Testing](#unit-test--integration-testing)
    * [Acceptance Testing](#acceptance-testing)
@@ -19,6 +21,8 @@ version 1.1 (2023/10/15): updated backend class diagram and implementation detai
 version 1.2 (2023/11/5): updated acceptance testing 
 <br>
 version 1.3 (2023/11/16): added multiplayer section 
+<br>
+version 1.4 (2023/11/28): added deploying animated drawings section
 
 # System Design 
 
@@ -300,6 +304,8 @@ interface User {
 }
 ```
 
+# Technical Complexity 
+
 ## Making Multiplayer More Reliable 
 
 The technical challenge we faced when designing this service was to implement multiplayer collaboration of drawings. How can two or more people view the same, synchronized drawing at the same time? How can we minimize the real-time delay while placing light burden on the server?
@@ -334,6 +340,50 @@ The final flow we took with this approach is as follows.
 3. All clients subscribed to the channel receive the stroke information
 
 By making the transferred data light and reducing server operation, you can draw on device 1 and have that modification immediately visible on device 2.
+
+## Deploying Animated Drawings On Kubernetes 
+
+We incorporated [facebook research's AnimatedDrawings](https://github.com/facebookresearch/AnimatedDrawings) to animate the drawing. The repository provides two parts: 1) torchserve dockerfile for humanoid pose detection, and 2) graphics code which creates motion gifs based on detected pose. 
+
+Instead of having backend server handle machine learning and graphics  workloads, we decided it was a better design to separately create an inference server and enable communication between them. Our team implemented flask API wrapper on top of AnimatedDrawings. Because Amazon EC2 was not an efficient option for our AI model, we deployed our inference server on an A100 GPU server provided by Bacchus. We created docker images of torchserve and API wrapper and uploaded them to harbor registry. 
+
+We faced several difficulties in incorporating Animated Drawings to our service. The most critical difficulty was in environment setting with Kubernetes and CUDA version. 
+
+First main problem was in setting up Kubernetes. Within Animated Drawings, two projects are communicating on localhost, so we created a single pod with two containers. One container hosted torchserve docker image, and the other hosted API-wrapped docker image. Two containers communicated via port forwarding. External requests were handled in container with API wrapper, and this container called torchserve container for ML inference. After receiving inference response, container with API wrapper handles creation of gifs and return the results. 
+
+There was also an issue with exposing the port of the pod, so that the inference server could be accessed from outside of the cluster. To solve this problem, we created service and deployment yaml file for Kubernetes and applied them through following command. 
+
+```
+kubectl apply -f service.yaml
+kubectl apply -f deployment.yaml
+```
+
+We configured node port and target port in service.yaml to properly deliver the request to the inference server. 
+
+Second main problem was in properly setting the torchserve container. Although we built an image of torchserve and uploaded the image to harbor registry, torchserve constantly failed and did not return inference response properly. The cause was found to be the missing CUDA compiler and version compatibility problems. Some of the library versions provided in the repository were inaccurate or outdated, which resulted in tedious debugging. 
+
+We first checked the state of GPU through following command: 
+
+```
+nvidia-smi
+```
+<img width="641" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/060c2f33-5a23-4f1a-8950-2621bed81da5">
+
+Above command displays GPU's model name and driver version. Then, we installed CUDA, driver, torch, mmcv, and python versions that were compatible with GPU and to each other. 
+
+```
+conda install cuda -c nvidia/label/cuda-11.6.0
+conda install pytorch==1.12.1 torchvision==0.13.1 torchaudio==0.12.1 cudatoolkit=11.6 -c pytorch -c conda-forge
+pip install mmcv-full==1.6.2 -f https://download.openmmlab.com/mmcv/dist/cu116/torch1.12/index.html
+```
+
+Finally, there was a problem with PyOpenGL, a computer graphics library for python. We set error_checker to None within the library file and installed following packages: 
+
+```
+sudo apt-get install libosmesa6 libosmesa6-dev
+```
+
+After the above environment setting process, our inference server finally reliably produced animated gifs for our creation. We also implemented several optimizations in frame rate, image size, and data preprocessing to reduce inference time. 
 
 # Testing Plan 
 
