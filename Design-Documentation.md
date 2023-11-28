@@ -394,7 +394,7 @@ The following frameworks will be used for unit tests.
 
 - Django: pytest-django
 
-Integration tests will be conducted through Travis CI.
+Integration tests will be conducted through Espresso. 
 
 In client, we will strive for 70% code coverage for both unit and integration tests. In server, we will strive for 75% code coverage for all API endpoints in integration tests. 
 
