@@ -31,7 +31,7 @@ General Audience
 Specific Customer Types
 - Children who enjoy drawing digitally
 - Parents who seek to build shared memories with their children
-- Tech-savvy parents who want to introduce AI to their children safely
+- Those looking to enhance their artistic journey through the captivating allure of animated drawings
 
 # Competitive Landscape
 <html>
