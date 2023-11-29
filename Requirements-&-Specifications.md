@@ -22,7 +22,7 @@ version 1.2 (2023/11/5): across-the-board updates
 # Project Abstract 
 > From consumer to creator, nurture creativity in a collaborative space and build shared experiences. 
 <br>
-"LittleStudio" is an innovative drawing application designed for children aged 5-8 and their parents. The interactive platform allows families to collectively produce unique piece of artwork in their mobile systems. Powered by AI technology, the app generates AI-driven content by bringing the drawing to life. In addition, it enhances the user experience and augments the value of the user’s artwork by offering supplementary features like animated GIF creation and voice recordings. "LittleStudio" is more than just drawing; it’s about creating lasting shared memories and artwork, all while  ensuring the content remains suitable and safe for young eyes. 
+"LittleStudio" is an innovative character drawing application designed for children aged 5-8 and their parents. The interactive platform allows families to collectively produce unique piece of artwork in their mobile systems by drawing together in real-time. Beyond the joy of creating together, the collaborative drawing also undergoes a captivating transformation into animated creations. An element of surprise and entertainment is added by turning static drawings into dynamic animated characters and bringing them to life. LittleStudio" is more than just drawing; it’s about promoting creativity and creating lasting shared memories and artwork. 
 
 # Customer 
 General Audience
@@ -34,8 +34,6 @@ Specific Customer Types
 - Tech-savvy parents who want to introduce AI to their children safely
 
 # Competitive Landscape
-Though there are number of children drawing mobile applications, the introduction of AI technology in this field is not widely used yet.
-
 <html>
 <body>
 <!--StartFragment-->
@@ -112,7 +110,7 @@ For further details of the interview, please refer to the following [interview t
 | Actor | End user |
 | Pre-conditions | The end user is already registered/has an account |
 | Trigger | The end user clicks on the “Login” button |
-| Main scenario | i. The end user navigates to the Login page <br /> ii. The end user enters their registered email address and password <br /> iii. The end user clicks on the "Login" button <br /> iv. The system verifies the provided credentials, checking for the correct password associated with the ID <br /> v. If verification succeeds, the system logs the user in <br /> vi. The end user is redirected to the main page |
+| Main scenario | i. The end user navigates to the Login page <br /> ii. The end user enters their registered username and password <br /> iii. The end user clicks on the "Login" button <br /> iv. The system verifies the provided credentials, checking for the correct password associated with the ID <br /> v. If verification succeeds, the system logs the user in <br /> vi. The end user is redirected to the main page |
 | Extensions (error scenarios) | i. Invalid login attempt(s): the login credentials (ID and/or password) are incorrect (including non-existent ID) <br />          a. Display error message |
 
 **3. Drawing Page**
@@ -121,18 +119,18 @@ For further details of the interview, please refer to the following [interview t
 | Actor | End user |
 | Pre-conditions | The end user has logged in |
 | Trigger | The end user has clicked on the "plus" button |
-| Main scenario | i. The end user clicks on the “plus” button via the menu bar <br />          a. “Create” option: end user is the host  <br />          b. “Join” option: end user joins another family member’s drawing workspace via the invitation code provided by the owner for a collaborative artwork creation <br /> ii. End users who wish to draw together are in the waiting room and once all end users have joined, the host clicks on the "Start Drawing" button. <br />           iii. The end users simultaneously draw on the canvas using the undo icon, redo icon, finish button, and pencil, eraser, and coloring pencils <br /> iv. If the end user is the host of the drawing, click the “Finish” button followed by "Ok" |
-| Extensions (error scenarios) |  |
+| Main scenario | i. The end user clicks on the “plus” button via the menu bar <br />          a. “Create” option: end user is the host  <br />          b. “Join” option: end user joins another family member’s drawing workspace via the invitation code provided by the owner for a collaborative artwork creation <br /> ii. End users who wish to draw together are in the waiting room and once all end users have joined, the host clicks on the "Start Drawing" button. <br />           iii. The end users simultaneously draw on the canvas using the coloring pens and eraser (including the adjustment of thickness). <br /> iv. If the end user is the host of the drawing, click the “Finish” button followed by "Ok" |
+| Extensions (error scenarios) |  i. The end user has clicked on the cancel button <br />          a. Display alert message to notify of unsaved changes. The message prompts the end user to confirm whether they indeed wish to exit, ensuring they are aware of potential data loss |
 
 **4. Submit Page**
-| Goal | Add a title and description (+voice recording) to a finished drawing to provide context and narration for the drawing |
+| Goal | Add a title and description to a finished drawing to provide context and narration for the drawing |
 | --- | --- |
 | Actor | End user |
 | Pre-conditions | The end user is the host of the drawing |
 | Trigger | The end user clicks the “Finish” and "Ok" button |
-| Main scenario | i. The end user navigates to the submit drawing page <br /> ii. The end user adds a title of the drawing in the “Title” field <br /> iii. The end user adds a description of the drawing in the description field <br /> iv. The end user adds a voice recording (optional) <br /> v. The “Submit” button is clicked, the end user is redirected to the view drawing page <br />  |
+| Main scenario | i. The end user navigates to the submit drawing page <br /> ii. The end user adds a title of the drawing in the “Title” field <br /> iii. The end user adds a description of the drawing in the description field <br /> iv. The “Submit” button is clicked, the end user is redirected to the view drawing page <br />  |
 | Extensions (error scenarios) |  |
-| Variations (alternative scenarios) | i. The end user has not added a title <br />          a. Display alert message (required field) <br /> ii. The end user has clicked on a button leading to another screen midway <br />          a. Display alert message to notify of unsaved changes. The message prompts the end user to confirm whether they indeed wish to exit the current screen, ensuring they are aware of potential data loss|
+| Variations (alternative scenarios) | i. The end user has not added a title and/or description <br />          a. Display alert message (required field) |
 
 **5. My Gallery Page**
 | Goal | See all of the drawings in a gallery view |
@@ -149,7 +147,7 @@ For further details of the interview, please refer to the following [interview t
 | Actor | End user |
 | Pre-conditions | The end user submitted the drawing |
 | Trigger | The end user submitted the drawing |
-| Main scenario | i. The view drawing page displays the following: <br />          a. the original collaborative drawing <br />          b. an animated version of the submitted drawing <br />          c. an animated GIF with intermediary checkpoints <br />          d. the title of the drawing <br />          e. the date created <br />          f. collaborators who contributed to the drawing <br />          g. description of the drawing <br />          h. the voice recording (if it any) |
+| Main scenario | i. The view drawing page displays the following: <br />          a. the original collaborative drawing <br />          b. animated versions of the submitted drawing (dab, jumping, and zombie) <br />          c. the title of the drawing <br />          d. the date created <br />          e. collaborators who contributed to the drawing <br />          f. description of the drawing |
 | Extensions (error scenarios) |  |
 
 **7. My Family Page**
@@ -194,8 +192,8 @@ For further details of the interview, please refer to the following [interview t
 
 5. As an end user, I want to see a list of my family members and logout. 
 * **Scenario:** The end user has successfully logged in
-    * **Given:** The end user clicks on the “My Page” button on the navigation bar
-    * **When:** 1) The end user is in the “My Page” page 2) clicks on the “Logout” button 
+    * **Given:** The end user clicks on the “My Family Page” button on the navigation bar
+    * **When:** 1) The end user is in the “My Family Page” page 2) clicks on the “Logout” button 
     * **Then:** The end user should be 1) able to see a list of their family members 2) redirected to the login page
 
 # Non-functional Requirements
