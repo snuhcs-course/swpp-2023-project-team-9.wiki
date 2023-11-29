@@ -152,6 +152,15 @@ For further details of the interview, please refer to the following [interview t
 | Main scenario | i. The view drawing page displays the following: <br />          a. the original collaborative drawing <br />          b. an animated version of the submitted drawing <br />          c. an animated GIF with intermediary checkpoints <br />          d. the title of the drawing <br />          e. the date created <br />          f. collaborators who contributed to the drawing <br />          g. description of the drawing <br />          h. the voice recording (if it any) |
 | Extensions (error scenarios) |  |
 
+**7. My Family Page**
+| Goal | View a list of family members whom I have collaborated with |
+| --- | --- |
+| Actor | End user |
+| Pre-conditions | The end has collaboratively drawn a drawing with a family member |
+| Trigger | The end user clicks on the “My Family Page” button |
+| Main scenario | i. The end user navigates to the My Family page <br /> ii.  The system displays a list of family members with whom the end user has collaboratively created a drawing, in which the members are expressed the relationship with the end user |
+| Extensions (error scenarios) | |
+
 ## User Stories
 1. As an end user, I want to 1) sign up 2) login, so that I can access and make use of the services provided by LittleStudio.
 * **Scenario:** The end users clicks on the 1) “Sign Up” 2) “Login” button
