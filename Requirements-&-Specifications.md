@@ -102,7 +102,7 @@ For further details of the interview, please refer to the following [interview t
 | Pre-conditions | The end user is not registered |
 | Trigger | The end user clicks on the “Sign Up” button |
 | Main scenario | i. The end user navigates to the Sign Up page <br /> ii. The system displays the Sign Up form with fields for ID, full name, password, password confirmation, type of user (child or parent), and gender (male, female, or other) <br /> iii. The end user enters the aforementioned information required to sign up <br /> iv. The system validates the input, checking for the uniqueness of the ID <br /> v. If validation is successful, the system creates a new user account <br /> vi. The system registers and logs the end user in and the end user is redirected to the user main page |
-| Extensions (error scenarios) | i. The username already exists <br />          a. Display error message prompting the end user to correct the fields<br /> ii. The password and password confirmation input do not match <br />          a. Display error message prompting the end user to correct the fields<br /> iii. End user has not filled in all fields <br />          a. Display error message |
+| Extensions (error scenarios) | i. The ID already exists <br />          a. Display error message prompting the end user to correct the fields<br /> ii. The password and password confirmation input do not match <br />          a. Display error message prompting the end user to correct the fields<br /> iii. End user has not filled in all fields <br />          a. Display error message |
 
 **2. Login Page**
 | Goal | Allow registered end users to create an account and access LittleStudio’s services |
@@ -110,7 +110,7 @@ For further details of the interview, please refer to the following [interview t
 | Actor | End user |
 | Pre-conditions | The end user is already registered/has an account |
 | Trigger | The end user clicks on the “Login” button |
-| Main scenario | i. The end user navigates to the Login page <br /> ii. The end user enters their registered username and password <br /> iii. The end user clicks on the "Login" button <br /> iv. The system verifies the provided credentials, checking for the correct password associated with the ID <br /> v. If verification succeeds, the system logs the user in <br /> vi. The end user is redirected to the main page |
+| Main scenario | i. The end user navigates to the Login page <br /> ii. The end user enters their registered ID and password <br /> iii. The end user clicks on the "Login" button <br /> iv. The system verifies the provided credentials, checking for the correct password associated with the ID <br /> v. If verification succeeds, the system logs the user in <br /> vi. The end user is redirected to the main page |
 | Extensions (error scenarios) | i. Invalid login attempt(s): the login credentials (ID and/or password) are incorrect (including non-existent ID) <br />          a. Display error message |
 
 **3. Drawing Page**
