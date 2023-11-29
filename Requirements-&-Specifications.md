@@ -85,7 +85,7 @@ During the user study with a mother and her two children (ages 6 and 11), we aim
 * Drawing Apps Usage: Limited experience
 * Saving Children's Art: Can’t keep all of them, so only keeps a few of them (about 1/10 only), feels a sense of guilt when throwing the rest away
 * Monitoring Electronic Device Usage: Doesn’t strictly control time usage but controls game installations through deals
-* Parent-Child Interaction: interaction via messenger apps only. Limited parental involvement in children's creative activities; interested, but it is hard to do so realistically as it is a challenge in balancing work and family life (not easy to find the time to search for such applications)
+* Parent-Child Interaction: Interaction via messenger apps only. Limited parental involvement in children's creative activities; interested, but it is hard to do so realistically as it is a challenge in balancing work and family life (not easy to find the time to search for such applications)
 * Interest in LittleStudio: Didn’t give much thought, but after taking a look, it sparked interest and both mother and children are willing to try it out
 * AI Feature Preferences: Animated Drawing > 3D Rendering > AI-Enhanced Drawing. **Not much interest in improving the quality of the drawing. What captures short-term interest is the idea of the drawing itself moving. It's fun and visually captivating**
 <br>
