@@ -202,4 +202,4 @@ Availability: The application should have an uptime of 99.9%.
 Real-time Latency: The concurrent drawing strokes from other users will be displayed within 10 seconds to support seamless collaboration.
 
 # User Interface Requirements 
-![User Interface Requirements_iter3](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/61709732/51aa7278-0ce2-4282-9e1d-b472a521dec0)
+![User Interface Requirements_iter5](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/61709732/70652ec2-b564-4844-a48b-d3287d37ed0e)
