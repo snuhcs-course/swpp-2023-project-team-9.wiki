@@ -433,6 +433,6 @@ Plans are to test following user stories.
 
 5. As an end user, I want to see a list of my family members and logout. 
 * **Scenario:** The end user has successfully logged in
-    * **Given:** The end user clicks on the “My Page” button on the navigation bar
-    * **When:** 1) The end user is in the “My Page” page 2) clicks on the “Logout” button 
+    * **Given:** The end user clicks on the “My Family Page” button on the navigation bar
+    * **When:** 1) The end user is in the “My Family Page” page 2) clicks on the “Logout” button 
     * **Then:** The end user should be 1) able to see a list of their family members 2) redirected to the login page
