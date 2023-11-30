@@ -42,8 +42,16 @@ A key feature of our system is multiplayer drawing functionality. We reduced syn
 
 ### Frontend Class Diagram
 
-![app_arch (2) drawio](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/02e2b1e0-c656-4cad-ba8b-9091f8b6fab3)
+![app_arch  drawio](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/55374543/09e47607-5fee-4466-a294-cfd650999452)
 
+
+Our Android project primarily consists of two main layers: the UI Layer and the Data Layer.
+
+The UI Layer is responsible for constructing the interface visible to users. It handles tasks such as displaying information, managing user interactions, and processing inputs. Its role is to ensure seamless interaction between users and the app's functionalities.
+
+On the other hand, the Data Layer is responsible for providing the data required by the UI Layer. This layer performs tasks such as fetching data from servers, processing information, and storing data within the app's local storage. Essentially, it acts as a bridge connecting the UI and the underlying data sources.
+
+By segregating responsibilities between these layers, our Android app maintains a clear separation of concerns, enabling efficient development, testing, and maintenance of the application.
 ### Backend Class Diagram
 
 ![1 drawio](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/81066222/a80a5f39-4857-4af9-b330-33a01028ecea)
