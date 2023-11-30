@@ -46,7 +46,8 @@ A key feature of our system is multiplayer drawing functionality. We reduced syn
 
 ### Backend Class Diagram
 
-![backend](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/81066222/f66078c9-39fd-4ff3-8dd1-2e17be51499a)
+![1 drawio](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/81066222/a80a5f39-4857-4af9-b330-33a01028ecea)
+
 
 ### Data Models
 
