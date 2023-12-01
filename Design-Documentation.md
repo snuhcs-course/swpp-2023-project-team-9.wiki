@@ -375,6 +375,8 @@ We faced several difficulties in incorporating Animated Drawings to our service.
 
 First main problem was in setting up Kubernetes. Within Animated Drawings, two projects are communicating on localhost, so we created a single pod with two containers. One container hosted torchserve docker image, and the other hosted API-wrapped docker image. Two containers communicated via port forwarding. External requests were handled in container with API wrapper, and this container called torchserve container for ML inference. After receiving inference response, container with API wrapper handles creation of gifs and return the results. 
 
+I got permission to put up a web server on the school's GPU Kubernetes server, but since the purpose of the server was for research, it was not suitable for web development. For example, there was no lookup permission for the node. In this situation, it was very difficult to look up the external IP of the node and open the port of the pod to enable external access.
+
 There was also an issue with exposing the port of the pod, so that the inference server could be accessed from outside of the cluster. To solve this problem, we created service and deployment yaml file for Kubernetes and applied them through following command. 
 
 ```
@@ -384,7 +386,10 @@ kubectl apply -f deployment.yaml
 
 We configured node port and target port in service.yaml to properly deliver the request to the inference server. 
 
-Second main problem was in properly setting the torchserve container. Although we built an image of torchserve and uploaded the image to harbor registry, torchserve constantly failed and did not return inference response properly. The cause was found to be the missing CUDA compiler and version compatibility problems. Some of the library versions provided in the repository were inaccurate or outdated, which resulted in tedious debugging. 
+Second main problem was in properly setting the torchserve container. Although we built an image of torchserve and uploaded the image to harbor registry, torchserve constantly failed and did not return inference response properly. 
+In containers with the mmcv model raised, the cuda complier was obviously connected via mmcv-full, but there was still a bug where it wouldn't recognize it. This was caused by the cuda connection leading up to the nvdia driver not meshing well when the docker file was run in a kubernetes environment, as explained in this link https://github.com/open-mmlab/mmdetection/issues/4471. Furthermore, the CUDA versions that fit were incompatible due to minor version differences, and the model was created by Tsinghua University and had Chinese documentation. Finally, the base image of the dockerfile that the model was put on was very outdated from debian and had many unsupported libraries. In the end, it involved tedious version troubleshooting that went from mmcv - mmcv cuda complier - pytorch - python - cuda toolkit - nvidia driver and took a lot of time.
+
+The final problem was that it was taking too long to generate deliverables. The finished model took anywhere from 3 to 5 minutes, which was unexpected. Checking the logs, the model inference was done in 1-2 seconds, but the majority of the time was spent animating through the riggin results. To reduce this animation time, we removed redundant preprocessing, reduced the animation frames by a quarter with blender, and increased the number of workers and threads with gunicorn to solve the single-threaded serving issue in flask. As a result, we succeeded in reducing the animation time by 1/6, from 30 seconds to 80 seconds. Our work is much faster than the original project we forked.
 
 We first checked the state of GPU through following command: 
 
