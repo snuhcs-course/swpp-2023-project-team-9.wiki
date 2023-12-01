@@ -61,16 +61,15 @@ By segregating responsibilities between these layers, our Android app maintains 
 
 ![1 drawio](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/81066222/a80a5f39-4857-4af9-b330-33a01028ecea)
 
-The backend project is divided into Routing layer, View layer, Serializer layer, and Model layer.
+The backend project is divided into the routing layer, view layer, erializer layer, and model layer.
 
+For the routing layer, we match the appropriate view function for each URL request. First, we categorize the requests into user, drawing, and family, and match the view function according to the business logic requested in each urls.py.
 
-For the Rounting layer, we match the appropriate view function for each URL request. First, we categorize the requests into user, drawing, and family, and match the view function according to the business logic requested in each urls.py.
-
-The view layer performs the business logic based on the requests received through routing. Whether you're sending gallery images or asking the AI server to generate images, the business logic you perform based on each request is different.
+The view layer performs the business logic based on the requests received through routing. Whether you are sending gallery images or asking the AI server to generate images, the business logic you perform based on each request is different.
 
 The serializer helps to parse the database data needed by the view. It displays and passes the data contained in the model appropriately according to the view's request.
 
-Model provides access to the data contained in the actual DB according to the ORM. The data in the DB can only be accessed with SQL, but through MODEL, you can handle each table in an object-oriented way.
+Model provides access to the data contained in the actual DB according to the ORM. The data in the DB can only be accessed with SQL, but through the usage of model, you can handle each table in an object-oriented way.
 
 ### Data Models
 
