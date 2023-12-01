@@ -70,7 +70,7 @@ The view layer performs the business logic based on the requests received throug
 
 The serializer helps to parse the database data needed by the view. It displays and passes the data contained in the model appropriately according to the view's request.
 
-MODEL provides access to the data contained in the actual DB according to the ORM. The data in the DB can only be accessed with SQL, but through MODEL, you can handle each table in an object-oriented way.
+Model provides access to the data contained in the actual DB according to the ORM. The data in the DB can only be accessed with SQL, but through MODEL, you can handle each table in an object-oriented way.
 
 ### Data Models
 
