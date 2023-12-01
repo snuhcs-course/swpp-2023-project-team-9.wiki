@@ -61,7 +61,7 @@ By segregating responsibilities between these layers, our Android app maintains 
 
 ![1 drawio](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/81066222/a80a5f39-4857-4af9-b330-33a01028ecea)
 
-The backend project is divided into the routing layer, view layer, erializer layer, and model layer.
+The backend project is divided into the routing layer, view layer, serializer layer, and model layer.
 
 For the routing layer, we match the appropriate view function for each URL request. First, we categorize the requests into user, drawing, and family, and match the view function according to the business logic requested in each urls.py.
 
