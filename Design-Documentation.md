@@ -389,7 +389,8 @@ We configured node port and target port in service.yaml to properly deliver the 
 Second main problem was in properly setting the torchserve container. Although we built an image of torchserve and uploaded the image to harbor registry, torchserve constantly failed and did not return inference response properly. 
 In containers with the mmcv model raised, the cuda complier was obviously connected via mmcv-full, but there was still a bug where it wouldn't recognize it. This was caused by the cuda connection leading up to the nvdia driver not meshing well when the docker file was run in a kubernetes environment, as explained in this link https://github.com/open-mmlab/mmdetection/issues/4471. Furthermore, the CUDA versions that fit were incompatible due to minor version differences, and the model was created by Tsinghua University and had Chinese documentation. Finally, the base image of the dockerfile that the model was put on was very outdated from debian and had many unsupported libraries. In the end, it involved tedious version troubleshooting that went from mmcv - mmcv cuda complier - pytorch - python - cuda toolkit - nvidia driver and took a lot of time.
 
-The final problem was that it was taking too long to generate deliverables. The finished model took anywhere from 3 to 5 minutes, which was unexpected. Checking the logs, the model inference was done in 1-2 seconds, but the majority of the time was spent animating through the riggin results. To reduce this animation time, we removed redundant preprocessing, reduced the animation frames by a quarter with blender, and increased the number of workers and threads with gunicorn to solve the single-threaded serving issue in flask. As a result, we succeeded in reducing the animation time by 1/6, from 30 seconds to 80 seconds. Our work is much faster than the original project we forked.
+
+
 
 We first checked the state of GPU through following command: 
 
@@ -412,7 +413,12 @@ Finally, there was a problem with PyOpenGL, a computer graphics library for pyth
 sudo apt-get install libosmesa6 libosmesa6-dev
 ```
 
-After the above environment setting process, our inference server finally reliably produced animated gifs for our creation. We also implemented several optimizations in frame rate, image size, and data preprocessing to reduce inference time. 
+The final problem was that it was taking too long to generate deliverables. The finished model took anywhere from 3 to 5 minutes, which was unexpected. Checking the logs, the model inference was done in 1-2 seconds, but the majority of the time was spent animating through the riggin results. To reduce this animation time, we removed redundant preprocessing, reduced the animation frames by a quarter with blender, and increased the number of workers and threads with gunicorn to solve the single-threaded serving issue in flask. As a result, we succeeded in reducing the animation time by 1/6, from 30 seconds to 80 seconds. Our work is much faster than the original project we forked.
+
+The images below are some of the scenes where we used Blender tools to optimize the animation.
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/81066222/f17c7fc0-c2c9-487b-82cb-f857347d8eed)
+
+
 
 # Testing Plan 
 
