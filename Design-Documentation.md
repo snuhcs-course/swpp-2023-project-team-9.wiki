@@ -27,7 +27,7 @@ version 1.3 (2023/11/16): added multiplayer section
 <br>
 version 1.4 (2023/11/28): added deploying animated drawings section
 <br>
-version 1.5 (2023/12/02): added design patterns section
+version 1.5 (2023/12/02): added design patterns section and difficulties in building an inference server
 
 # System Design 
 
