@@ -445,3 +445,55 @@ Plans are to test following user stories.
     * **Given:** The end user clicks on the “My Family Page” button on the navigation bar
     * **When:** 1) The end user is in the “My Family Page” page 2) clicks on the “Logout” button 
     * **Then:** The end user should be 1) able to see a list of their family members 2) redirected to the login page
+
+# Design Patterns
+## Structural Patterns
+### Adapter Patterns
+
+The Adapter pattern can be used when a client using an incompatible interface wants to use another interface. In this case, the adapter acts as an intermediary.
+In our project, when displaying the people in the gallery and waiting room, the data is variable and the total length is hard to predict. Also, the items that display each person and image are independent and have different shapes. In order to optimize each of these items with a unified logic and display them in a RecyclerView, the Adapter pattern is suitable. After defining the type of item we want, each item can implement the RecyclerView.Adapter interface to display the screen with its own optimization code in the Android view. This reduces performance concerns by using an already guaranteed library, while still allowing us to apply arbitrary views through the adapter.
+
+If we create an adapter to make our view compatible with the format of RecyclerView through a JoinAdapter and DrawAdapter that implements RecyclerView.Adapter as shown below, we will be able to use recyclerview on android.
+
+
+
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/81066222/c72648c2-cb2d-4900-8194-4d87b5b8381b)
+
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/81066222/3d7863ee-00d6-4a23-9b3d-beb610a14d33)
+
+
+The structure of this Adapter Pattern is shown below. Above is the general structure of the adapter pattern, and below is the actual implementation in our application. 
+
+
+![제목 없는 다이어그램 drawio](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/81066222/bfd53f5b-89ca-4929-81ac-d1e4bb4607c7)
+
+
+
+## Behavioral Patterns
+### Observer Patterns
+
+The Observer pattern is a design pattern in which an observer is notified whenever the state of a participant it is observing changes and takes action.
+In our project, we have many real-time processing which needs careful handling. Whenever there is a change in the behavior of each user, the server needs to recognize it and synchronize it in real time. These include synchronizing users in waiting room, drawing strokes, submissions, and others.
+For above reasons, the observer pattern is very useful in our project. Without the observer pattern, there would have been problems in displaying synchronized drawing screen to multiple users and latency. We implemented the observer pattern through socket communication through the pusher library. The following is our synchronization process:
+
+1) Each user subscribes to the pusher's observer, which is pre-implemented on the server.
+
+![Untitled (1)](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/81066222/e6f543cb-91cf-4f59-828a-e5b53929dc69)
+
+
+2) Each user reports its state changes to the server's observer via a POST request.
+
+![Untitled (2)](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/81066222/7ac12d01-3ce3-492c-8fda-b4b2db3c1345)
+
+
+3) The server receives the post request and notifies the participants who are subscribed to it over the socket.
+
+![Untitled (3)](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/81066222/7630df37-d696-4122-850c-13e224a80169)
+
+
+4) Each user receives notifications through socket communication and synchronizes in real time.
+
+![Untitled (6)](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/81066222/14ea7a52-0393-4795-b309-30ccdeddc049)
+
+
+With the observer pattern above, we were able to implement the socket communication implementation in clean code.
