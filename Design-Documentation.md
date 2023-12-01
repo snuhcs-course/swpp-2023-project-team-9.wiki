@@ -12,6 +12,9 @@ Table of Contents
 * [Testing Plan](#testing-plan)
    * [Unit Test & Integration Testing](#unit-test--integration-testing)
    * [Acceptance Testing](#acceptance-testing)
+* [Design Patterns](#Design-Patterns)
+   * [Structural Patterns](#Structural-Patterns)
+   * [Behavioral Patterns](#Behavioral-Patterns)
 
 # Document Revision History
 version 1.0 (2023/10/1): initial version 
@@ -447,7 +450,9 @@ Plans are to test following user stories.
     * **Then:** The end user should be 1) able to see a list of their family members 2) redirected to the login page
 
 # Design Patterns
+
 ## Structural Patterns
+
 ### Adapter Patterns
 
 The Adapter pattern can be used when a client using an incompatible interface wants to use another interface. In this case, the adapter acts as an intermediary.
