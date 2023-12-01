@@ -26,6 +26,8 @@ version 1.2 (2023/11/5): updated acceptance testing
 version 1.3 (2023/11/16): added multiplayer section 
 <br>
 version 1.4 (2023/11/28): added deploying animated drawings section
+<br>
+version 1.4 (2023/12/02): added design patterns section
 
 # System Design 
 
