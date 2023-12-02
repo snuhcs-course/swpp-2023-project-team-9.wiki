@@ -489,7 +489,7 @@ If we create an adapter to make our view compatible with the format of RecyclerV
 The structure of this Adapter Pattern is shown below. Above is the general structure of the adapter pattern, and below is the actual implementation in our application. 
 
 
-![제목 없는 다이어그램 drawio](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/81066222/bfd53f5b-89ca-4929-81ac-d1e4bb4607c7)
+![Untitled Diagram drawio (2)](https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/f9fbd538-4335-495f-ba1e-4a2751f6ff1b)
 
 
 
