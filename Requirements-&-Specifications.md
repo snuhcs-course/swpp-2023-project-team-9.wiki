@@ -110,7 +110,7 @@ For further details of the interview, please refer to the following [interview t
 | Actor | End user |
 | Pre-conditions | The end user is already registered/has an account |
 | Trigger | The end user clicks on the “Login” button |
-| Main scenario | i. The end user navigates to the Login page <br /> ii. The end user enters their registered ID and password <br /> iii. The end user clicks on the "Login" button <br /> iv. The system verifies the provided credentials, checking for the correct password associated with the ID <br /> v. If verification succeeds, the system logs the user in <br /> vi. The end user is redirected to the main page |
+| Main scenario | i. The end user navigates to the Login page <br /> ii. The end user enters their registered ID and password <br /> iii. The end user clicks on the "Login" button <br /> iv. The system verifies the provided credentials, checking for the correct password associated with the ID <br /> v. If verification succeeds, the system logs the user in <br /> vi. The end user is redirected to the tutorial page |
 | Extensions (error scenarios) | i. Invalid login attempt(s): the login credentials (ID and/or password) are incorrect (including non-existent ID) <br />          a. Display error message |
 
 **3. Drawing Page**
@@ -164,7 +164,7 @@ For further details of the interview, please refer to the following [interview t
 * **Scenario:** The end users clicks on the 1) “Sign Up” 2) “Login” button
     * **Given:** The end user is in the 1) sign up 2) login page
     * **When:** The end user 1) completes the registration process 2) inputs the correct credentials
-    * **Then:** The end user should login and be redirected to the gallery page
+    * **Then:** The end user should login and be redirected to the tutorial page
 
 2a. As an end user, I want to create a drawing and draw in real time, so that I can build shared memories and artworks.
 * **Scenario:** The end user is in the “My Gallery” page
