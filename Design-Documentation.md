@@ -436,7 +436,7 @@ Plans are to test following user stories.
 * **Scenario:** The end users clicks on the 1) “Sign Up” 2) “Login” button
     * **Given:** The end user is in the 1) sign up 2) login page
     * **When:** The end user 1) completes the registration process 2) inputs the correct credentials
-    * **Then:** The end user should login and be redirected to the gallery page
+    * **Then:** The end user should login and be redirected to the tutorial page
 
 2a. As an end user, I want to create a drawing and draw in real time, so that I can build shared memories and artworks.
 * **Scenario:** The end user is in the “My Gallery” page
