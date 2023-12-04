@@ -33,7 +33,8 @@ version 1.5 (2023/12/02): added design patterns section and difficulties in buil
 
 ## System Architecture
 
-<img width="2867" alt="System Architecture" src="https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/52521749/27cbc781-8d14-4f91-85cc-01e6fae0a383">
+<img width="2789" alt="System Architecture" src="https://github.com/snuhcs-course/swpp-2023-project-team-9/assets/81066222/def2384a-63fc-45c5-a0a4-8d068be3ca84">
+
 
 For frontend, we used Android Java. For backend, we used Django along with Django REST Framework. Django REST Framework was applied to ensure RESTful APIs, which are critical for efficient, standard communication between frontend and backend. 
 
